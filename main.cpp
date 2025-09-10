@@ -1,6 +1,7 @@
 //COMSC-210 | Lab 7: Dynamic Array & Functions II | Toma Dimov
 //IDE used: VSC w/gbd compiler
 #include <iostream>
+#include <vector>
 using namespace std;
 
 const int SIZE = 5;
@@ -17,11 +18,12 @@ int main(){
     arr = reverseArray(arr,SIZE);
     cout<<"Reversed Array: ";
     displayArray(arr,SIZE);
+    delete []arr;
     return 0;
 }
 //takes string array and reverses it, returning pointer to new dynamic string
 string* reverseArray(string* a, int aSize){
-    string* b = new string[aSize];
+    string* b = new string[aSize]; //since the problem asks for a return of a pointer to a modified array, this pointer doesn't get deleted[]. repeated calls will caues a leak. I might be misunderstanding it or doing something wrong here.
     for(int i = 0; i<aSize;i++){
         *(b+i)=*(a+aSize-i-1); //reverses index from last valid value to first [0 to size-1]
     }
